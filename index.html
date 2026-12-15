@@ -349,6 +349,7 @@
 <h2>COMBRIDGE&EB<br>お年玉くじ</h2>
 
 <p id="noticeText" class="notice">
+  【テスト用サイト】<br>
   おひとり様1回のみご参加いただけます<br>
   新年の運試しに奮ってご参加ください！
 </p>
@@ -361,28 +362,24 @@
 </p>
 
 <p id="resultText"></p>
+  <button id="retryButton"
+        onclick="location.reload()"
+        style="display:none;">
+  もう一度くじを引く
+</button>
 
 <div id="box">
   <img src="box_icon.png" class="box-icon">
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbwumwjQ2R7sa80IkXm17-CNaPtYefU4Lwlx1VKtMusly_H35tEAinsWLQkEIadARnOA/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyE2qwbIoNbvi4RbVpeVZeJ05gNF3iDYOdAhOtrvSrrQb1fXTs_6UslBNILVE4igE3wDA/exec";
 let lotteryId = "";
 
-// ===== ブラウザUUID（clientId） =====
-function getClientId() {
-  let id = localStorage.getItem("clientId");
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem("clientId", id);
-  }
-  return id;
-}
 
-const clientId = getClientId();
 
 async function draw() {
+  const clientId = crypto.randomUUID();
   const name = document.getElementById("name").value;
   if(!name){ alert("お名前を入力してください"); return; }
 
@@ -481,6 +478,8 @@ let message =
 
   resultText.innerHTML = message;
   resultText.style.display = "block";
+
+  document.getElementById("retryButton").style.display = "inline-block";
 
   if(data.result==="あたり"){
     setTimeout(()=>{ document.getElementById("popupOverlay").style.display="flex"; },2300);
